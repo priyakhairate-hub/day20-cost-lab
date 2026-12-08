@@ -12,15 +12,15 @@ QUESTION = "Can I return my phone after opening the box? I bought it 5 days ago.
 
 def chat_cost(model, prompt, answer):
     # GAP 1 (2 lines): count the prompt tokens and the answer tokens
-    tin = ...
-    tout = ...
+    tin = count_tokens(prompt, "large-model")
+    tout = count_tokens(answer, "large-model")
     p = PRICES[model]
     return (tin * p["in"] + tout * p["out"]) / 1_000_000
 
 
 def monthly_cost(model, prompt, answer, chats=10_000):
     # GAP 2 (1 line): cost of one chat x chats in a month
-    return ...
+    return chat_cost(model, prompt, answer) * 10000
 
 
 def compare(question):
@@ -28,7 +28,7 @@ def compare(question):
     for model in PRICES:
         answer, seconds = ask(model, question, temperature=0)
         # GAP 3 (1 line): add (model, answer, seconds, cost of this chat) to rows
-        ...
+        rows.append((model, answer, seconds, chat_cost(model, question, answer)))
     return rows
 
 
